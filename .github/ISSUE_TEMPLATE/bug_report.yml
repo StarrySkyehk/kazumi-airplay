@@ -1,0 +1,68 @@
+name: "Bug 反馈 / Bug Report"
+description: "反馈 AR 眼镜外接屏播放、弹幕同步或离线 Anime4K 超分问题 / Report an issue with AR external display, danmaku, or offline Anime4K"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量填写设备型号、iOS 版本与日志前缀（`[Kazumi][ARDisplay]` / `AR:`），便于快速定位问题。
+  - type: dropdown
+    id: ipa_version
+    attributes:
+      label: "IPA 版本 / IPA Version"
+      options:
+        - "v26 (Kazumi 2.4.7)"
+        - "v25 (Kazumi 2.4.3)"
+        - "v24 (Kazumi 2.4.2)"
+        - "自编译 / Self-built"
+    validations:
+      required: true
+  - type: input
+    id: device_ios
+    attributes:
+      label: "iPhone 型号与系统版本 / iPhone Model & iOS Version"
+      placeholder: "例如 / e.g. iPhone 16 Pro, iOS 27.1"
+    validations:
+      required: true
+  - type: input
+    id: glasses
+    attributes:
+      label: "AR 眼镜或外接屏型号 / AR Glasses or External Display"
+      placeholder: "例如 / e.g. XREAL Air 2 Pro / XREAL One / Rokid Max / RayNeo Air 2s / Viture Pro"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "问题分类 / Category"
+      options:
+        - "AR 外接屏连接与断线重插 / External Display Connection & Re-plug"
+        - "视频播放与倍速 / Video Playback & Speed"
+        - "原生弹幕渲染与校准 / Native Danmaku & Calibration"
+        - "结束投屏恢复手机播放 / Resuming Phone Playback"
+        - "离线 Anime4K Metal 超分 / Offline Anime4K Upscaling"
+        - "其他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: "复现步骤 / Steps to Reproduce"
+      placeholder: |
+        1. 插入 AR 眼镜 / Plug in AR glasses
+        2. 打开任意剧集点击 AirPlay 图标 / Tap AirPlay icon
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: "预期表现 vs 实际表现 / Expected vs Actual Behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "相关日志或截图 / Relevant Logs or Screenshots"
+      description: "如有日志，请附带 `[Kazumi][ARDisplay]` 或 `AR:` 相关片段 / Include `[Kazumi][ARDisplay]` or `AR:` logs if available."

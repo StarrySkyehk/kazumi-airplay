@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kazumi AR Glasses (iOS) — AR 眼镜 16:9 满屏播放 + 原生弹幕 + 离线 Anime4K 超分</title>
+  <meta name="description" content="Kazumi iOS AR 眼镜增强版：基于 iOS 27 UISceneAccessory 实现 XREAL / Rokid / RayNeo / Viture 16:9 真满屏外接输出，支持原生弹幕渲染、倍速同步、手机手势遥控与离线 Anime4K Metal 超分，提供未签名 IPA 与 SideStore/AltStore 源。">
+  <meta name="keywords" content="Kazumi iOS, AR眼镜, XREAL iPhone 全屏, Rokid iPhone 满屏, RayNeo, Viture, UISceneAccessory, iOS 27 外接屏, AR眼镜 弹幕, Anime4K Metal iOS, AltStore Source, SideStore, Kazumi IPA">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="canonical" href="https://starryskyehk.github.io/kazumi-airplay/">
+  <link rel="icon" type="image/png" href="https://starryskyehk.github.io/kazumi-airplay/assets/logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kazumi AR Glasses (iOS)">
+  <meta property="og:title" content="Kazumi AR Glasses (iOS) — AR 眼镜 16:9 真满屏 + 原生弹幕 + 离线 Anime4K">
+  <meta property="og:description" content="告别 iPhone 19.5:9 镜像四边大黑边！通过 iOS 27 UISceneAccessory 让 XREAL / Rokid / RayNeo / Viture 独享 16:9 满屏与原生弹幕，内置离线 Anime4K Metal 超分。">
+  <meta property="og:url" content="https://starryskyehk.github.io/kazumi-airplay/">
+  <meta property="og:image" content="https://starryskyehk.github.io/kazumi-airplay/og-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kazumi AR Glasses (iOS) — 16:9 True Full-Screen &amp; Native Danmaku">
+  <meta name="twitter:description" content="iOS 27 UISceneAccessory external display for XREAL / Rokid / RayNeo / Viture AR glasses + Offline Anime4K Metal upscaling.">
+  <meta name="twitter:image" content="https://starryskyehk.github.io/kazumi-airplay/og-preview.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Kazumi AR Glasses (iOS)",
+    "alternateName": "Kazumi AR",
+    "operatingSystem": "iOS 15.0+ (AR 16:9 external display requires iOS 27+)",
+    "applicationCategory": "MultimediaApplication",
+    "softwareVersion": "2.4.7",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "url": "https://starryskyehk.github.io/kazumi-airplay/",
+    "downloadUrl": "https://github.com/StarrySkyehk/kazumi-airplay/releases/download/v26-ar-glasses-2.4.7/Kazumi_ARGlasses_v26_iOS_2.4.7_unsigned.ipa",
+    "image": "https://starryskyehk.github.io/kazumi-airplay/og-preview.png",
+    "screenshot": "https://starryskyehk.github.io/kazumi-airplay/assets/preview-showcase.png",
+    "description": "An enhanced iOS build of Kazumi featuring iOS 27 UISceneAccessory 16:9 full-screen external display for AR glasses, native danmaku overlay, and offline Anime4K Metal upscaling.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.82);
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --danger: #fca5a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(34, 197, 94, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 66px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--accent); color: #86efac; }
+
+    /* Hero */
+    .hero { padding: 56px 0 42px; text-align: center; }
+    .pill-top {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft); border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac; padding: 6px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.6vw, 50px);
+      font-weight: 800; line-height: 1.18; letter-spacing: -0.02em;
+      max-width: 880px; margin: 0 auto 16px;
+    }
+    .hero p.lead {
+      font-size: clamp(15px, 2vw, 19px);
+      color: var(--muted); max-width: 760px; margin: 0 auto 28px;
+    }
+    .cta-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px;
+      font-size: 15px; font-weight: 700; transition: transform 0.15s ease, border-color 0.15s ease;
+      border: 1px solid var(--border); background: var(--bg-card);
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.4); }
+    .btn.primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16; border-color: transparent;
+    }
+    .btn.sidestore {
+      background: var(--blue-soft); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4);
+    }
+    .meta-sub { font-size: 13px; color: var(--muted); }
+    .meta-sub code {
+      background: rgba(255,255,255,0.07); padding: 2px 7px; border-radius: 6px; font-size: 12px;
+    }
+
+    .showcase-box {
+      margin: 34px auto 0; max-width: 980px;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .showcase-box img { display: block; width: 100%; height: auto; }
+
+    /* Sections */
+    section { padding: 54px 0; border-top: 1px solid rgba(148, 163, 184, 0.12); }
+    h2.sec-title { font-size: clamp(22px, 3vw, 32px); font-weight: 800; margin-bottom: 10px; }
+    p.sec-desc { color: var(--muted); margin-bottom: 28px; max-width: 720px; }
+
+    /* Comparison */
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px 24px;
+    }
+    .card.bad { border-color: rgba(248, 113, 113, 0.35); }
+    .card.good { border-color: rgba(74, 222, 128, 0.45); }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card.bad h3 { color: var(--danger); }
+    .card.good h3 { color: #86efac; }
+    .card p, .card li { color: var(--muted); font-size: 14.5px; }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+
+    /* Feature grid */
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .feat-tag {
+      display: inline-block; font-size: 12px; font-weight: 700; color: #7dd3fc;
+      background: var(--blue-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+
+    /* Install box */
+    .source-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: #020617; border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 18px; margin: 18px 0 24px;
+    }
+    .source-bar code { font-size: 13px; color: #86efac; word-break: break-all; }
+    .copy-btn {
+      background: rgba(255,255,255,0.09); border: 1px solid var(--border);
+      color: var(--text); padding: 7px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    details.faq {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 20px;
+    }
+    details.faq summary {
+      font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    details.faq summary::after { content: "+"; color: var(--muted); font-size: 18px; }
+    details.faq[open] summary::after { content: "−"; color: #86efac; }
+    details.faq p { color: var(--muted); font-size: 14.5px; margin-top: 10px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 48px; color: var(--muted); font-size: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="assets/logo.png" alt="Kazumi AR Logo">
+        <span>Kazumi AR Glasses</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="nav_features">核心特性</a>
+        <a href="#install" data-i18n="nav_install">安装指南</a>
+        <a href="#faq" data-i18n="nav_faq">常见问题</a>
+        <a href="https://github.com/StarrySkyehk/kazumi-airplay" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" style="border-top:none;">
+      <div class="pill-top" data-i18n="hero_pill">v26 · 基于上游 Kazumi 2.4.7 · GPL-3.0 开源</div>
+      <h1 data-i18n="hero_title">让 iPhone 连 AR 眼镜真正 16:9 满屏播放与看弹幕</h1>
+      <p class="lead" data-i18n="hero_lead">
+        不再忍受 19.5:9 系统镜像的四周大黑边。通过 iOS 27 原生 UISceneAccessory 独占外接屏，为 XREAL、Rokid、RayNeo、Viture 带来 100% 满屏画面、原生弹幕同步与离线 Anime4K Metal 超分。
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/StarrySkyehk/kazumi-airplay/releases/download/v26-ar-glasses-2.4.7/Kazumi_ARGlasses_v26_iOS_2.4.7_unsigned.ipa" data-i18n="cta_ipa">下载未签名 IPA (v26 / 2.4.7)</a>
+        <a class="btn sidestore" href="sidestore://source?url=https://starryskyehk.github.io/kazumi-airplay/altstore-source.json" data-i18n="cta_sidestore">添加到 SideStore</a>
+        <a class="btn" href="altstore://source?url=https://starryskyehk.github.io/kazumi-airplay/altstore-source.json" data-i18n="cta_altstore">添加到 AltStore</a>
+        <a class="btn" href="https://github.com/StarrySkyehk/kazumi-airplay" target="_blank" rel="noopener" data-i18n="cta_github">GitHub 源码</a>
+      </div>
+      <div class="meta-sub" data-i18n="hero_meta">
+        Bundle ID: <code>com.example.kazumi</code> · 版本 <code>2.4.7+20407</code> · 系统要求 <code>iOS 15+</code>（AR 投屏需 <code>iOS 27+</code>）
+      </div>
+      <div class="showcase-box">
+        <img src="assets/preview-showcase.png" alt="Kazumi AR Glasses 16:9 external display and phone remote preview" width="1280" height="720">
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2 class="sec-title" data-i18n="cmp_title">为什么系统默认镜像无法满屏？</h2>
+      <p class="sec-desc" data-i18n="cmp_desc">iPhone 屏幕长宽比约为 19.5:9，直接镜像到 16:9 AR 眼镜会按窄边等比缩放，有效像素利用率仅约 67%。</p>
+      <div class="compare-grid">
+        <div class="card bad">
+          <h3 data-i18n="cmp_bad_title">传统屏幕镜像（约 67% 利用率）</h3>
+          <ul>
+            <li data-i18n="cmp_bad_1">四周出现明显黑边，眼镜视场角白白浪费</li>
+            <li data-i18n="cmp_bad_2">手机亮屏占用与眼镜画面强绑定，操作繁琐</li>
+            <li data-i18n="cmp_bad_3">部分外接播放方案会直接丢失弹幕图层</li>
+          </ul>
+        </div>
+        <div class="card good">
+          <h3 data-i18n="cmp_good_title">Kazumi AR 独立外接屏（100% 满屏）</h3>
+          <ul>
+            <li data-i18n="cmp_good_1">通过 iOS 27 UISceneAccessory 在外接屏创建独立全屏 Window</li>
+            <li data-i18n="cmp_good_2">原生 AVPlayer 硬件解码 + CoreGraphics / CADisplayLink 原生弹幕</li>
+            <li data-i18n="cmp_good_3">手机切换为纯黑遥控页，释放手机端 mpv 解码省电降发热</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="sec-title" data-i18n="feat_title">核心增强特性</h2>
+      <p class="sec-desc" data-i18n="feat_desc">完整继承上游 Kazumi 2.4.7（选集/评论面板重设计、Bangumi 同步等），并深度适配 iOS AR 观影工作流。</p>
+      <div class="feat-grid">
+        <div class="card">
+          <span class="feat-tag">UISceneAccessory</span>
+          <h3 data-i18n="f1_t">常驻外接屏场景</h3>
+          <p data-i18n="f1_d">应用启动自动预注册外接屏场景，无需卡「插入瞬间」按钮；插上 AR 眼镜自动切入待机屏，点 AirPlay 图标即满屏起播。</p>
+        </div>
+        <div class="card">
+          <span class="feat-tag">Native Danmaku</span>
+          <h3 data-i18n="f2_t">原生弹幕与时间校准</h3>
+          <p data-i18n="f2_d">同步手机端全部弹幕参数（显示区域、字号、透明度、描边宽度、速度与屏蔽规则），应用弹幕时间校准偏移并随倍速实时同步。</p>
+        </div>
+        <div class="card">
+          <span class="feat-tag">Phone Remote</span>
+          <h3 data-i18n="f3_t">黑屏手势遥控页</h3>
+          <p data-i18n="f3_d">支持双击暂停/播放、左右滑动调进度（0.4s/px）、长按临时 2× 快进、0.5×–2.0× 倍速切换与右上角跳过片头（默认 85s，长按可改）。</p>
+        </div>
+        <div class="card">
+          <span class="feat-tag">Session Recovery</span>
+          <h3 data-i18n="f4_t">热拔插恢复与历史同步</h3>
+          <p data-i18n="f4_d">眼镜意外断联时自动暂停并保留会话，重插后沿用当前进度自动续播；投屏期间每秒同步历史进度，结束投屏回手机不卡加载。</p>
+        </div>
+        <div class="card">
+          <span class="feat-tag">Anime4K Metal</span>
+          <h3 data-i18n="f5_t">离线视频一键超分</h3>
+          <p data-i18n="f5_d">内置 GLSL → Metal 动态转译管线，在 GPU 上逐帧运行真正 Anime4K 着色器，支持 Kazumi 已下载视频自动替换并备份原文件。</p>
+        </div>
+        <div class="card">
+          <span class="feat-tag">Local &amp; HLS</span>
+          <h3 data-i18n="f6_t">在线 / 本地全格式支持</h3>
+          <p data-i18n="f6_d">支持带 Referer 的网络视频流、本地 MP4 以及通过自定义 ResourceLoader 提供的本地 HLS（playlist.m3u8 + 分片）播放。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 class="sec-title" data-i18n="inst_title">安装与订阅更新</h2>
+      <p class="sec-desc" data-i18n="inst_desc">提供标准 AltStore / SideStore 软件源与 GitHub Release 未签名 IPA，使用免费 Apple ID 即可在 Windows/Mac 上完成签名安装。</p>
+      <div class="source-bar">
+        <code id="sourceUrl">https://starryskyehk.github.io/kazumi-airplay/altstore-source.json</code>
+        <button class="copy-btn" id="copySourceBtn" type="button" data-i18n="copy_btn">复制源地址</button>
+      </div>
+      <div class="compare-grid">
+        <div class="card">
+          <h3 data-i18n="inst_m1_t">方式一：SideStore / AltStore 订阅源（推荐）</h3>
+          <p data-i18n="inst_m1_d">点击顶部「添加到 SideStore / AltStore」按钮，或手动复制上方 JSON 源地址添加，后续发布新版可在客户端内一键检查更新与续签。</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="inst_m2_t">方式二：iloader / Sideloadly 本地自签</h3>
+          <p data-i18n="inst_m2_d">从 GitHub Releases 下载最新 <code>Kazumi_ARGlasses_v26_iOS_2.4.7_unsigned.ipa</code>（SHA256 可在 Release 页核对），用 iloader 或 Sideloadly 签名安装即可。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="sec-title" data-i18n="faq_title">常见问题 FAQ</h2>
+      <p class="sec-desc" data-i18n="faq_desc">关于系统版本、兼容眼镜型号、免费 Apple ID 签名与超分性能的常见说明。</p>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary data-i18n="q1">为什么 AR 外接屏满屏播放要求 iOS 27 及以上？</summary>
+          <p data-i18n="a1">从 iOS 27 起，Apple 提供了 UISceneAccessory.externalNonInteractive 公开接口用于注册非交互外接屏场景，从而摆脱系统默认的 19.5:9 镜像缩放。iOS 15–26 设备仍可正常安装并使用本 App 的其余功能与离线 Anime4K 超分。</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q2">支持哪些品牌的 AR 眼镜？</summary>
+          <p data-i18n="a2">所有通过 USB-C DisplayPort Alt Mode 连接 iPhone 的 16:9 AR 眼镜均可使用，包括 XREAL（Air / Air 2 / One 系列）、Rokid（Max / Station）、RayNeo（Air 2s / 3s）、Viture（Pro XR）以及标准便携外接显示器。</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q3">离线 Anime4K Metal 超分对实时投屏生效吗？</summary>
+          <p data-i18n="a3">真正的 Anime4K 着色器目前在「设置 → 播放设置 → 超分辨率 → 离线视频一键超分」中以离线转码方式运行；在实时 AR 投屏开启手机端超分时，眼镜端会启用轻量级 AVVideoComposition（Lanczos 放大 + 锐化）管线以保证帧率。</p>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q4">免费 Apple ID 自签可以使用所有功能吗？</summary>
+          <p data-i18n="a4">可以。本 IPA 未依赖仅付费开发者账号才具备的私有权限，使用 iloader、SideStore 或 Sideloadly 配合个人免费 Apple ID 签名即可正常启用 AR 外接屏与离线 Anime4K 功能（需每 7 天续签一次）。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>
+      <strong style="color:var(--text);">Kazumi AR Glasses (iOS)</strong> ·
+      <span data-i18n="foot_license">基于 Predidit/Kazumi 构建，遵循 GPL-3.0 开源协议。</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/StarrySkyehk/kazumi-airplay/releases/latest" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/StarrySkyehk/kazumi-airplay/issues/new/choose" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/StarrySkyehk/kazumi-airplay/discussions" target="_blank" rel="noopener">Discussions</a>
+      <a href="https://starryskyehk.github.io/kazumi-airplay/altstore-source.json">AltStore JSON</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const i18n = {
+        en: {
+          nav_features: "Features",
+          nav_install: "Install",
+          nav_faq: "FAQ",
+          hero_pill: "v26 · Based on Kazumi 2.4.7 · GPL-3.0 Open Source",
+          hero_title: "True 16:9 Full-Screen AR Glasses Playback & Native Danmaku on iOS",
+          hero_lead: "Stop wasting 33% of your AR glasses FOV with iPhone 19.5:9 screen mirroring borders. Built on iOS 27 UISceneAccessory for XREAL, Rokid, RayNeo & Viture with native danmaku sync and offline Anime4K Metal upscaling.",
+          cta_ipa: "Download Unsigned IPA (v26 / 2.4.7)",
+          cta_sidestore: "Add to SideStore",
+          cta_altstore: "Add to AltStore",
+          cta_github: "GitHub Repo",
+          hero_meta: "Bundle ID: <code>com.example.kazumi</code> · Version <code>2.4.7+20407</code> · Min OS <code>iOS 15+</code> (AR mode requires <code>iOS 27+</code>)",
+          cmp_title: "Why Mirroring Wastes Your AR Glasses Screen",
+          cmp_desc: "iPhones use ~19.5:9 screens. Standard mirroring pillarboxes/letterboxes onto 16:9 AR glasses, leaving only ~67% usable area.",
+          cmp_bad_title: "Default Screen Mirroring (~67% Area)",
+          cmp_bad_1: "Thick black borders around all edges on 16:9 AR displays",
+          cmp_bad_2: "Phone screen remains tied to the mirrored image",
+          cmp_bad_3: "Generic external playback strips out danmaku overlays",
+          cmp_good_title: "Kazumi AR Dedicated Scene (100% Full-Screen)",
+          cmp_good_1: "Claims a dedicated full-screen window via iOS 27 UISceneAccessory",
+          cmp_good_2: "Hardware AVPlayer + CoreGraphics/CADisplayLink native danmaku",
+          cmp_good_3: "Phone switches to an OLED-friendly black remote & frees mpv",
+          feat_title: "Key Capabilities",
+          feat_desc: "Synced with upstream Kazumi 2.4.7 (redesigned episode/comment sheets, Bangumi sync fix, download fixes) plus iOS AR workflow upgrades.",
+          f1_t: "Always-Ready External Scene",
+          f1_d: "Pre-registers the scene accessory at app launch—no timing tricks needed. Plug in your AR glasses and tap AirPlay to start 16:9 playback.",
+          f2_t: "Native Danmaku & Time Offset",
+          f2_d: "Respects font scale, opacity, area, stroke width, speed, and block rules, including danmaku time-offset calibration synced to playback speed.",
+          f3_t: "Gesture Phone Remote",
+          f3_d: "Double-tap to pause/play, swipe horizontally (0.4s/px) to seek, long-press for temporary 2x speed, 0.5x–2.0x chips, and customizable skip button.",
+          f4_t: "Re-Plug Recovery & History",
+          f4_d: "Unplugging pauses without losing progress; re-plugging resumes seamlessly at the exact timestamp and syncs watch history back to Kazumi.",
+          f5_t: "Offline Anime4K Metal Upscaling",
+          f5_d: "Transcodes GLSL shaders to Metal on device GPU for true Anime4K upscaling, with one-click replacement & backup for downloaded episodes.",
+          f6_t: "Online, MP4 & Local HLS",
+          f6_d: "Handles Referer-protected streams, local MP4 files, and downloaded HLS playlists via a custom AVAssetResourceLoader.",
+          inst_title: "Installation & Source Feed",
+          inst_desc: "Install with a free Apple ID via SideStore/AltStore source subscription or download the unsigned IPA directly for iloader / Sideloadly.",
+          copy_btn: "Copy Source URL",
+          inst_m1_t: "Option 1: SideStore / AltStore Source (Recommended)",
+          inst_m1_d: "Tap Add to SideStore / AltStore above, or paste the source JSON URL into your sideloading client for one-tap updates.",
+          inst_m2_t: "Option 2: Direct Unsigned IPA (iloader / Sideloadly)",
+          inst_m2_d: "Download Kazumi_ARGlasses_v26_iOS_2.4.7_unsigned.ipa from GitHub Releases (SHA256 verified on the release page) and sideload locally.",
+          faq_title: "Frequently Asked Questions",
+          faq_desc: "Compatibility details for iOS versions, AR glasses hardware, free Apple ID signing, and Anime4K performance.",
+          q1: "Why does AR full-screen mode require iOS 27+?",
+          a1: "iOS 27 introduces UISceneAccessory.externalNonInteractive to create a dedicated non-mirrored external display scene. Older iOS 15–26 devices can still install and run standard playback and offline Anime4K.",
+          q2: "Which AR glasses are supported?",
+          a2: "Any USB-C DisplayPort Alt Mode 16:9 AR glasses connected to iPhone work, including XREAL (Air / Air 2 / One), Rokid (Max), RayNeo (Air 2s / 3s), Viture (Pro XR), and standard 16:9 USB-C monitors.",
+          q3: "Does offline Anime4K Metal run during live AR casting?",
+          a3: "True Anime4K GLSL-to-Metal runs in Settings → Super Resolution → Offline Video Upscaling. During live AR casting, enabling super resolution uses a fast AVVideoComposition (Lanczos + sharpen) fallback.",
+          q4: "Does this work with a free Apple ID?",
+          a4: "Yes. No paid-only entitlements are required. Free 7-day sideloading with SideStore, AltStore, iloader, or Sideloadly works out of the box.",
+          foot_license: "Built on Predidit/Kazumi under the GNU GPL-3.0 License."
+        }
+      };
+
+      const defaults = {};
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        defaults[el.dataset.i18n] = el.innerHTML;
+      });
+
+      let current = "zh";
+      function applyLang(lang) {
+        current = lang;
+        document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          el.innerHTML = lang === "en" && i18n.en[key] ? i18n.en[key] : defaults[key];
+        });
+      }
+
+      if (navigator.language && !navigator.language.toLowerCase().startsWith("zh")) {
+        applyLang("en");
+      }
+
+      document.getElementById("langToggle").addEventListener("click", () => {
+        applyLang(current === "zh" ? "en" : "zh");
+      });
+
+      const copyBtn = document.getElementById("copySourceBtn");
+      copyBtn.addEventListener("click", async () => {
+        const url = document.getElementById("sourceUrl").textContent.trim();
+        try {
+          await navigator.clipboard.writeText(url);
+          copyBtn.textContent = current === "en" ? "Copied!" : "已复制";
+          setTimeout(() => {
+            copyBtn.textContent = current === "en" ? i18n.en.copy_btn : defaults.copy_btn;
+          }, 1800);
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>

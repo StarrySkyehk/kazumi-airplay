@@ -1,0 +1,77 @@
+{
+  "name": "Kazumi AR Glasses (iOS)",
+  "subtitle": "AR 眼镜 16:9 满屏 + 原生弹幕 + 离线 Anime4K 超分",
+  "description": "Kazumi iOS AR 眼镜增强版官方源：基于上游 Predidit/Kazumi，新增 iOS 27 UISceneAccessory 16:9 外接屏满屏播放、原生弹幕渲染与离线 Anime4K Metal 超分。",
+  "identifier": "com.starryskyehk.kazumi-airplay.source",
+  "sourceURL": "https://starryskyehk.github.io/kazumi-airplay/altstore-source.json",
+  "website": "https://starryskyehk.github.io/kazumi-airplay/",
+  "iconURL": "https://starryskyehk.github.io/kazumi-airplay/assets/logo.png",
+  "headerURL": "https://starryskyehk.github.io/kazumi-airplay/og-preview.png",
+  "tintColor": "#22C55E",
+  "featuredApps": [
+    "com.example.kazumi"
+  ],
+  "apps": [
+    {
+      "name": "Kazumi AR",
+      "bundleIdentifier": "com.example.kazumi",
+      "developerName": "StarrySkyehk (based on Predidit/Kazumi)",
+      "subtitle": "AR 眼镜 16:9 满屏 + 原生弹幕 + 离线 Anime4K",
+      "localizedDescription": "专为连接 AR 眼镜（XREAL / Rokid / RayNeo / Viture 等 USB-C 外接屏）的 iPhone 用户打造：\n\n• 16:9 真满屏外接渲染：基于 iOS 27 UISceneAccessory 独占外接屏，摆脱 19.5:9 镜像四边黑边（利用率从约 67% 提升至 100%）。\n• 原生弹幕渲染与校准：支持完整弹幕设置快照、倍速同步及时间校准偏移。\n• 手机端全屏遥控：双击暂停/播放、左右滑动 0.4s/px 调进度、长按临时 2×、右上角跳过 N 秒、0.5×–2.0× 倍速。\n• 热拔插不断进度：断联自动暂停保留会话，重插沿用原进度，观看记录写入历史。\n• 离线 Anime4K Metal 超分：在本地 GPU 将 GLSL 着色器动态转译为 Metal 逐帧超分，并支持自动替换 Kazumi 下载视频。",
+      "iconURL": "https://starryskyehk.github.io/kazumi-airplay/assets/logo.png",
+      "tintColor": "#22C55E",
+      "category": "entertainment",
+      "screenshotURLs": [
+        "https://starryskyehk.github.io/kazumi-airplay/assets/preview-showcase.png"
+      ],
+      "versions": [
+        {
+          "version": "2.4.7",
+          "buildVersion": "20407",
+          "date": "2026-12-04T13:58:56Z",
+          "localizedDescription": "v26：基于上游 Kazumi 2.4.7（适配 Flutter >=3.50.1、全新选集/评论面板、Bangumi 同步修复、下载修复），完整保留 AR 眼镜 16:9 满屏、原生弹幕时间校准、重插保留进度与离线 Anime4K Metal 超分。",
+          "downloadURL": "https://github.com/StarrySkyehk/kazumi-airplay/releases/download/v26-ar-glasses-2.4.7/Kazumi_ARGlasses_v26_iOS_2.4.7_unsigned.ipa",
+          "size": 31419822,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.4.3",
+          "buildVersion": "20403",
+          "date": "2026-11-08T04:03:01Z",
+          "localizedDescription": "v25：基于上游 Kazumi 2.4.3，保留全部 AR 外接屏与离线超分增强。",
+          "downloadURL": "https://github.com/StarrySkyehk/kazumi-airplay/releases/download/v25-ar-glasses-2.4.3/Kazumi_ARGlasses_v25_iOS_2.4.3_unsigned.ipa",
+          "size": 31486836,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.4.2",
+          "buildVersion": "20402",
+          "date": "2026-10-29T14:40:18Z",
+          "localizedDescription": "v24：支持 AR 端弹幕时间校准偏移、修复结束投屏卡加载与眼镜重插进度归零。",
+          "downloadURL": "https://github.com/StarrySkyehk/kazumi-airplay/releases/download/v24-ar-glasses/Kazumi_ARGlasses_v24_iOS_2.4.2_unsigned.ipa",
+          "size": 31469410,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSPhotoLibraryAddUsageDescription": "保存离线 Anime4K 超分后的视频与播放器截图到系统相册"
+        }
+      }
+    }
+  ],
+  "news": [
+    {
+      "title": "Kazumi AR v26 发布（同步上游 2.4.7）",
+      "identifier": "kazumi-ar-v26-2.4.7",
+      "caption": "同步上游 Kazumi 2.4.7 全部更新，保留 AR 眼镜 16:9 满屏与离线 Anime4K Metal 超分。",
+      "date": "2026-12-04T13:58:56Z",
+      "tintColor": "#22C55E",
+      "imageURL": "https://starryskyehk.github.io/kazumi-airplay/og-preview.png",
+      "appID": "com.example.kazumi",
+      "url": "https://github.com/StarrySkyehk/kazumi-airplay/releases/tag/v26-ar-glasses-2.4.7",
+      "notify": true
+    }
+  ]
+}

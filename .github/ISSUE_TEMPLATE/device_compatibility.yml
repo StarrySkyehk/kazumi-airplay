@@ -1,0 +1,55 @@
+name: "AR 眼镜真机实测 / Device Compatibility Report"
+description: "分享你的 iPhone + AR 眼镜实测兼容性、帧率、弹幕与超分体验，帮助其他用户参考 / Share your AR glasses real-device compatibility report"
+title: "[实测 / Compatibility]: "
+labels: ["compatibility", "ar-glasses"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提交你的 **iPhone + AR 眼镜** 真机实测报告！你的经验能帮助同款眼镜用户快速避坑与参考。
+  - type: input
+    id: glasses_model
+    attributes:
+      label: "AR 眼镜型号 / AR Glasses Model"
+      placeholder: "例如 / e.g. XREAL Air 2 Pro / XREAL One / Rokid Max / RayNeo Air 2s / Viture Pro XR"
+    validations:
+      required: true
+  - type: input
+    id: iphone_ios
+    attributes:
+      label: "iPhone 型号与 iOS 版本 / iPhone & iOS Version"
+      placeholder: "例如 / e.g. iPhone 15 Pro Max, iOS 27.1"
+    validations:
+      required: true
+  - type: input
+    id: ipa_version
+    attributes:
+      label: "测试使用的 IPA 版本 / Tested IPA Version"
+      placeholder: "例如 / e.g. v26 (2.4.7)"
+    validations:
+      required: true
+  - type: dropdown
+    id: connection_type
+    attributes:
+      label: "连接方式 / Connection Method"
+      options:
+        - "USB-C 直连 / USB-C Direct"
+        - "带供电分线器 / Powered USB-C Hub or Adapter"
+        - "Lightning 转接 / Adapter"
+    validations:
+      required: true
+  - type: dropdown
+    id: fullscreen_danmaku
+    attributes:
+      label: "16:9 满屏与原生弹幕表现 / 16:9 Full-Screen & Native Danmaku"
+      options:
+        - "完美 16:9 满屏 + 弹幕流畅 / Perfect 16:9 Full-Screen & Smooth Danmaku"
+        - "可满屏但偶发问题 / Full-Screen works with minor issues"
+        - "仍显示手机镜像或未识别 / Falls back to mirroring or not detected"
+    validations:
+      required: true
+  - type: textarea
+    id: anime4k_notes
+    attributes:
+      label: "离线 Anime4K 超分与使用技巧 / Offline Anime4K & Tips (Optional)"
+      placeholder: "例如：转码 1080p 帧率、发热情况、热拔插恢复表现、弹幕时间校准建议等 / e.g., FPS during 1080p upscaling, re-plug recovery, recommended settings..."

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://starryskyehk.github.io/kazumi-airplay/sitemap.xml

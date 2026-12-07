@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 社区问答与功能讨论 / GitHub Discussions"
+    url: https://github.com/StarrySkyehk/kazumi-airplay/discussions
+    about: "安装使用疑问、功能建议或 AltStore/SideStore 交流请前往 Discussions / Ask questions or share ideas in Discussions"
+  - name: "📦 下载最新 IPA / Latest Release"
+    url: https://github.com/StarrySkyehk/kazumi-airplay/releases/latest
+    about: "获取最新未签名 IPA 安装包与更新日志 / Download the latest unsigned IPA and changelog"
