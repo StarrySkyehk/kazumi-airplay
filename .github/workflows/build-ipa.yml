@@ -31,7 +31,7 @@ permissions:
 
 env:
   UPSTREAM_REPO: https://github.com/Predidit/Kazumi.git
-  UPSTREAM_SHA: 889555ad44a3082db48d1d8bfc6fa67265f65299
+  UPSTREAM_SHA: 3f28ae8b90579a71b5d28e3c7e588fb578c78566
   DANDANAPI_APPID: ${{ secrets.DANDANAPI_APPID }}
   DANDANAPI_KEY: ${{ secrets.DANDANAPI_KEY }}
   KAZUMI_APPID: ${{ secrets.KAZUMI_APPID }}

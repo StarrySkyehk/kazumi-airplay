@@ -59,30 +59,6 @@ class DanmakuLoadResult {
   bool get isFailed => status == DanmakuLoadStatus.failed;
 }
 
-class DanmakuTimeline {
-  static int? resolveSourceSecond(
-    Duration playbackPosition,
-    double timelineOffsetSeconds,
-  ) {
-    final sourceMilliseconds = playbackPosition.inMilliseconds -
-        (timelineOffsetSeconds * 1000).round();
-    if (sourceMilliseconds < 0) {
-      return null;
-    }
-    return Duration(milliseconds: sourceMilliseconds).inSeconds;
-  }
-
-  static int staggerDelayMilliseconds({
-    required int index,
-    required int total,
-  }) {
-    if (total <= 0) {
-      return 0;
-    }
-    return index * 1000 ~/ total;
-  }
-}
-
 abstract class _PlayerDanmakuController with Store {
   _PlayerDanmakuController({
     required this.isLocalPlayback,
@@ -94,56 +70,49 @@ abstract class _PlayerDanmakuController with Store {
 
   late canvas.DanmakuController canvasController;
 
-  final Map<int, List<DanmakuEntry>> danDanmakus = {};
+  final List<DanmakuEntry> danDanmakus = [];
   @observable
   bool danmakuOn = false;
   @observable
   bool danmakuLoading = false;
 
   int bangumiID = 0;
-  int _scheduledDanmakuGeneration = 0;
-
-  int get scheduledDanmakuGeneration => _scheduledDanmakuGeneration;
 
   double get timelineOffsetSeconds {
     final offset = GStorage.getSetting(SettingsKeys.danmakuTimeOffset);
     return offset;
   }
 
-  int? resolveDanmakuSecond(Duration playbackPosition) {
-    return DanmakuTimeline.resolveSourceSecond(
-      playbackPosition,
-      timelineOffsetSeconds,
-    );
+  // Entries in [from, to); requires from <= to.
+  Iterable<DanmakuEntry> danmakusPlayedBetween(Duration from, Duration to) {
+    final offset = timelineOffsetSeconds;
+    final start = from.inMicroseconds / Duration.microsecondsPerSecond - offset;
+    final end = to.inMicroseconds / Duration.microsecondsPerSecond - offset;
+    return danDanmakus.getRange(_firstIndexAt(start), _firstIndexAt(end));
   }
 
-  List<DanmakuEntry> danmakusForPlaybackPosition(Duration playbackPosition) {
-    final danmakuSecond = resolveDanmakuSecond(playbackPosition);
-    if (danmakuSecond == null) {
-      return const [];
+  int _firstIndexAt(double seconds) {
+    var low = 0;
+    var high = danDanmakus.length;
+    while (low < high) {
+      final mid = (low + high) >> 1;
+      if (danDanmakus[mid].time < seconds) {
+        low = mid + 1;
+      } else {
+        high = mid;
+      }
     }
-    return danDanmakus[danmakuSecond] ?? const [];
+    return low;
   }
 
-  /// 摊平所有已加载弹幕并按出现时间排序（AR 眼镜投屏用）。
+  /// 返回所有已加载弹幕（已按出现时间排序，AR 眼镜投屏用）。
   ///
   /// 不做任何过滤：来源/屏蔽词/显示区域的过滤由调用方或原生渲染层决定。
-  List<DanmakuEntry> allDanmakus() {
-    final entries = <DanmakuEntry>[
-      for (final list in danDanmakus.values) ...list,
-    ];
-    entries.sort((a, b) => a.time.compareTo(b.time));
-    return entries;
-  }
+  List<DanmakuEntry> allDanmakus() => List<DanmakuEntry>.of(danDanmakus);
 
   @action
   void setDanmakuEnabled(bool value) {
     danmakuOn = value;
-  }
-
-  void clearAndInvalidateScheduledDanmakus() {
-    _scheduledDanmakuGeneration++;
-    canvasController.clear();
   }
 
   // Apply fetched data only after VideoPageController validates the session.
@@ -330,10 +299,9 @@ abstract class _PlayerDanmakuController with Store {
         ? mergeDuplicateDanmakus(danmakus, timeWindowSeconds: 5)
         : danmakus;
 
-    for (final element in listToAdd) {
-      final danmakuSecond = element.time.toInt();
-      (danDanmakus[danmakuSecond] ??= <DanmakuEntry>[]).add(element);
-    }
+    danDanmakus
+      ..addAll(listToAdd)
+      ..sort((a, b) => a.time.compareTo(b.time));
   }
 
   void updateDanmakuSpeed(double playerSpeed) {

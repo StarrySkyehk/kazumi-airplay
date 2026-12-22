@@ -4,7 +4,7 @@
 set -euo pipefail
 
 SRC="${1:-../Kazumi}"
-BASE="${2:-889555ad44a3082db48d1d8bfc6fa67265f65299}"
+BASE="${2:-3f28ae8b90579a71b5d28e3c7e588fb578c78566}"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 DST="$HERE/overlay"
 
