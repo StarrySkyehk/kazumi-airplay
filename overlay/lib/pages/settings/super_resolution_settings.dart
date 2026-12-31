@@ -87,11 +87,11 @@ class _SuperResolutionSettingsState extends State<SuperResolutionSettings> {
           title: Text('离线视频'),
           tiles: [
             SettingsTile(
-              leading: Icons.auto_awesome_rounded,
               title: Text('离线视频一键超分（Anime4K）'),
               description: Text(
                 '选择 Kazumi 已下载的视频或本地视频，用真正的 Anime4K 着色器在手机上超分并导出新视频（仅 iOS，处理较慢）',
               ),
+              trailing: const Icon(Icons.chevron_right_rounded),
               onPressed: (context) {
                 Anime4KOfflineService.open();
               },
